@@ -29,7 +29,7 @@ if (file_exists(ROOT . 'languages/onewire_default.php')) {
 }
 $onw = new onewire();
 
-echo date("H:i:s") . " running " . basename(__FILE__) . PHP_EOL;
+echo date("H:i:s") . " " . $onw->t('ONEWIRE_LOG_CYCLE_START', 'running') . " " . basename(__FILE__) . PHP_EOL;
 
 while (1)
 {
@@ -47,4 +47,4 @@ while (1)
    sleep(1);
 }
 
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($onw->t('ONEWIRE_LOG_CYCLE_CLOSED', 'Unexpected close of cycle: %s'), basename(__FILE__)));

@@ -16,6 +16,8 @@ $dictionary = array(
 	'ONEWIRE_LOG_ERROR_ACTION_CODE' => 'Помилка в коді дії 1-wire: %s',
 	'ONEWIRE_LOG_ERROR_EXCEPTION' => 'Помилка: виняток %s, %s.',
 	'ONEWIRE_LOG_ERROR_CODE' => 'Помилка в коді: %s',
+	'ONEWIRE_LOG_CYCLE_START' => 'запущено',
+	'ONEWIRE_LOG_CYCLE_CLOSED' => 'Неочікуване завершення циклу: %s',
 );
 
 foreach ($dictionary as $key => $value) {
