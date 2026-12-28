@@ -20,6 +20,13 @@ if (!defined('ONEWIRE_SERVER'))
    exit;
 
 include_once(DIR_MODULES . 'onewire/onewire.class.php');
+$onewire_lang = defined('SETTINGS_SITE_LANGUAGE') ? SETTINGS_SITE_LANGUAGE : '';
+if ($onewire_lang && file_exists(ROOT . 'languages/onewire_' . $onewire_lang . '.php')) {
+    include_once(ROOT . 'languages/onewire_' . $onewire_lang . '.php');
+}
+if (file_exists(ROOT . 'languages/onewire_default.php')) {
+    include_once(ROOT . 'languages/onewire_default.php');
+}
 $onw = new onewire();
 
 echo date("H:i:s") . " running " . basename(__FILE__) . PHP_EOL;
