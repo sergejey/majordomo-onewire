@@ -4,8 +4,8 @@
 
 [#if "<#ONEWIRE_SERVER#>"==""#]
 <div class="alert alert-error">
-<p>Please set up <a href="http://owfs.org" target=_blank>OWFS</a> server details in /config.php</p>
-<p>For example:</p>
+<p><#LANG_ONEWIRE_OWFS_SETUP_1#> <a href="http://owfs.org" target=_blank>OWFS</a> <#LANG_ONEWIRE_OWFS_SETUP_2#></p>
+<p><#LANG_ONEWIRE_FOR_EXAMPLE#></p>
 <pre>
 Define('ONEWIRE_SERVER', 'tcp://localhost:1234');
 </pre>
@@ -43,7 +43,7 @@ Define('ONEWIRE_SERVER', 'tcp://localhost:1234');
    <big>[#TITLE#]</big> ([#UDID#], [#if STATUS="1"#]<#LANG_ONLINE#>[#else STATUS#]<#LANG_OFFLINE#>[#endif STATUS#])
    <br>
    <#LANG_LAST_CHECKED#>: [#CHECK_LATEST#]<br>
-   Next check: [#CHECK_NEXT#]
+   <#LANG_ONEWIRE_NEXT_CHECK#>: [#CHECK_NEXT#]
  </td>
  <td >
   [#if "<#ACTION#>"=="admin"#]
@@ -54,7 +54,7 @@ Define('ONEWIRE_SERVER', 'tcp://localhost:1234');
 [#end RESULT#]
 </table>
 
-<h3>Дисплеи</h3>
+<h3><#LANG_ONEWIRE_DISPLAYS#></h3>
 <a href="?view_mode=edit_display" class="btn btn-success btn-mini"><i class="icon-white icon-plus-sign"></i> <#LANG_ADD#></a>
 [#if DISPLAY#]
 <table class="table table-bordered table-rounded">

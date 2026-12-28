@@ -31,7 +31,7 @@
 <label class="control-label">UDID</label>
 <div class="controls">
 <select name="udid">
-<option disabled>Select...</option>
+<option disabled><#LANG_ONEWIRE_SELECT#></option>
 [#begin DEVICES#]
 <option value="[#UDID#]">[#UDID#]</option>
 [#end DEVICES#]
@@ -49,18 +49,18 @@
 <label class="control-label"><#LANG_CHECK_INTERVAL#></label>
 <div class="controls">
 <div class="input-append">
-<input type="text" name="update_interval" value="[#UPDATE_INTERVAL#]" size="10"><span class="add-on">c.</span>
+<input type="text" name="update_interval" value="[#UPDATE_INTERVAL#]" size="10"><span class="add-on"><#LANG_ONEWIRE_SEC_SHORT#></span>
 </div>
 </div>
 </div>
 
 <div class="form-group">
-<label class="control-label"><#LANG_ROWS#></label>
+<label class="control-label"><#LANG_ONEWIRE_ROWS#></label>
 <div class="controls"><input type="text" name="rows" value="[#ROWS#]" required></div>
 </div>
 
 <div class="form-group">
-<label class="control-label"><#LANG_COLS#></label>
+<label class="control-label"><#LANG_ONEWIRE_COLS#></label>
 <div class="controls"><input type="text" name="cols" value="[#COLS#]" required></div>
 </div>
 

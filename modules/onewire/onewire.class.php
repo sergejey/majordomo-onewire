@@ -45,6 +45,48 @@ function onewire() {
   $this->module_category="<#LANG_SECTION_DEVICES#>";
   $this->checkInstalled();
 }
+    /**
+     * Load the module dictionary on demand for API/cron contexts.
+     *
+     * @access private
+     */
+    private function loadLanguage()
+    {
+        static $loaded = false;
+        if ($loaded) {
+            return;
+        }
+        $loaded = true;
+        if (!defined('ROOT')) {
+            return;
+        }
+        $lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+        if ($lang === 'ua') {
+            $lang = 'uk';
+        }
+        $prefix = ROOT . 'languages/' . $this->name . '_';
+        if ($lang !== '' && file_exists($prefix . $lang . '.php')) {
+            include_once($prefix . $lang . '.php');
+        }
+        if (file_exists($prefix . 'default.php')) {
+            include_once($prefix . 'default.php');
+        }
+    }
+
+    /**
+     * Localized module text with English fallback.
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        $this->loadLanguage();
+        $name = 'LANG_' . $key;
+        $text = defined($name) ? constant($name) : $default;
+
+        return $text;
+    }
+
 /**
 * saveParams
 *
@@ -286,7 +328,7 @@ function usual(&$out) {
   $devices=SQLSelect("SELECT ID, TITLE FROM owdevices WHERE ".$sql." ORDER BY CHECK_NEXT");
   $total=count($devices);
   for($i=0;$i<$total;$i++) {
-   echo "Checking device: ".$devices[$i]['TITLE']."\n";
+   echo sprintf($this->t('ONEWIRE_LOG_CHECKING_DEVICE', 'Checking device: %s'), $devices[$i]['TITLE'])."\n";
    $this->updateDevice($devices[$i]['ID']);
   }
  }
@@ -296,7 +338,7 @@ function usual(&$out) {
   $total=count($displays);
   $ow=new OWNet(ONEWIRE_SERVER);
   for($i=0;$i<$total;$i++) {
-   $ow->set($displays[$i]['UDID']."/LCD_H/message", str_pad("Starting...", 40));
+   $ow->set($displays[$i]['UDID']."/LCD_H/message", str_pad($this->t('ONEWIRE_DISPLAY_STARTING', 'Starting...'), 40));
   }
  }
  
@@ -311,7 +353,7 @@ function usual(&$out) {
   $displays=SQLSelect("SELECT ID, TITLE FROM owdisplays WHERE ".$sql." ORDER BY UPDATE_NEXT");
   $total=count($displays);
   for($i=0;$i<$total;$i++) {
-   echo "Updating display: ".$displays[$i]['TITLE']."\n";
+   echo sprintf($this->t('ONEWIRE_LOG_UPDATING_DISPLAY', 'Updating display: %s'), $displays[$i]['TITLE'])."\n";
    $this->updateDisplay($displays[$i]['ID']);
   }
  }
@@ -455,10 +497,10 @@ function usual(&$out) {
                   try {
                    $success=eval($code);
                    if ($success===false) {
-                    DebMes("Error in 1-wire action code: ".$code);
+                    DebMes(sprintf($this->t('ONEWIRE_LOG_ERROR_ACTION_CODE', 'Error in 1-wire action code: %s'), $code));
                    }
                   } catch(Exception $e){
-                   DebMes('Error: exception '.get_class($e).', '.$e->getMessage().'.');
+                   DebMes(sprintf($this->t('ONEWIRE_LOG_ERROR_EXCEPTION', 'Error: exception %s, %s.'), get_class($e), $e->getMessage()));
                   }
 
       }
@@ -544,10 +586,10 @@ function updateDisplay($id) {
                    $code=$rec['CODE'];
                    $success=eval($code);
                    if ($success===false) {
-                    DebMes("Error in 1-wire action code: ".$code);
+                    DebMes(sprintf($this->t('ONEWIRE_LOG_ERROR_ACTION_CODE', 'Error in 1-wire action code: %s'), $code));
                    }
                   } catch(Exception $e){
-                   DebMes('Error: exception '.get_class($e).', '.$e->getMessage().'.');
+                   DebMes(sprintf($this->t('ONEWIRE_LOG_ERROR_EXCEPTION', 'Error: exception %s, %s.'), get_class($e), $e->getMessage()));
                   }
 
 
@@ -613,10 +655,10 @@ function updateDisplay($id) {
                    $code=$rec['CODE'];
                    $success=eval($code);
                    if ($success===false) {
-                    DebMes("Error in code: ".$code);
+                    DebMes(sprintf($this->t('ONEWIRE_LOG_ERROR_CODE', 'Error in code: %s'), $code));
                    }
                   } catch(Exception $e){
-                   DebMes('Error: exception '.get_class($e).', '.$e->getMessage().'.');
+                   DebMes(sprintf($this->t('ONEWIRE_LOG_ERROR_EXCEPTION', 'Error: exception %s, %s.'), get_class($e), $e->getMessage()));
                   }
 
     }
